@@ -1,5 +1,5 @@
 // Fonctionne hors connexion une fois chargé (pratique quand le wifi du salon est capricieux).
-const CACHE = 'raclette-party-v1';
+const CACHE = 'raclette-party-v2';
 const FILES = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
   'js/app.js', 'js/planner.js', 'js/game.js', 'js/voice.js',

@@ -12,8 +12,8 @@ test("tout est prêt en même temps : planning à rebours", () => {
   const p = createPlan({ now: T0, fromage: nature, viande: true, settings });
   assert.equal(p.target, T0 + 240 * S);
   const at = Object.fromEntries(p.steps.map((s) => [s.key, (s.at - T0) / S]));
-  assert.deepEqual(at, { fromage: 0, viande: 60, patate: 180, charcut: 210 });
-  assert.deepEqual(pendingSteps(p).map((s) => s.key), ['fromage', 'viande', 'patate', 'charcut']);
+  assert.deepEqual(at, { fromage: 0, viande: 60, retourne: 150, patate: 180, charcut: 210 });
+  assert.deepEqual(pendingSteps(p).map((s) => s.key), ['fromage', 'viande', 'retourne', 'patate', 'charcut']);
 });
 
 test("la viande plus longue que le fromage cale le départ", () => {
@@ -103,4 +103,18 @@ test("jeu : points, combo, badges, synchro et bilan", () => {
   assert.equal(bl.rank, 1);
   assert.equal(bl.poelons, 4);
   assert.equal(bl.title, 'le Maître du gratiné');
+});
+
+test("retourne ta viande : à mi-cuisson, même si la viande est posée en retard ou en avance", () => {
+  const p = createPlan({ now: T0, fromage: nature, viande: true, settings });
+  const r = () => (p.steps.find((s) => s.key === 'retourne').at - T0) / S;
+  assert.equal(r(), 150);
+  markStep(p, 'fromage', T0);
+  markStep(p, 'viande', T0 + 80 * S); // 20 s de retard
+  assert.equal(r(), 170);
+  const q = createPlan({ now: T0, fromage: nature, viande: true, settings });
+  markStep(q, 'viande', T0 + 10 * S); // en avance
+  assert.equal((q.steps.find((s) => s.key === 'retourne').at - T0) / S, 100);
+  const sans = createPlan({ now: T0, fromage: nature, viande: true, settings: { ...settings, retourner: false } });
+  assert.equal(sans.steps.some((s) => s.key === 'retourne'), false);
 });

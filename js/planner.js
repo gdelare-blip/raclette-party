@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS = {
     { id: 'chevre', name: 'Chèvre', sec: 180 },
   ],
   viandeSec: 180, // viande à chauffer sur la plaque
+  retourner: true, // annonce à mi-cuisson pour retourner la viande
   patateLead: 60, // éplucher la patate X s avant la fin
   charcutLead: 30, // servir la charcuterie X s avant la fin
 };
@@ -30,6 +31,7 @@ export function createPlan({ now, fromage, viande = false, patate = true, charcu
     { key: 'fromage', label: 'Pose ton fromage', short: 'Fromage', dur: fromage.sec, cooking: true },
   ];
   if (viande) steps.push({ key: 'viande', label: 'Mets ta viande sur la plaque', short: 'Viande', dur: settings.viandeSec, cooking: true });
+  if (viande && settings.retourner !== false) steps.push({ key: 'retourne', label: 'Retourne ta viande', short: 'Retourner', dur: Math.round(settings.viandeSec / 2), cooking: false, half: 'viande' });
   if (patate) steps.push({ key: 'patate', label: 'Épluche ta patate', short: 'Patate', dur: settings.patateLead, cooking: false });
   if (charcut) steps.push({ key: 'charcut', label: 'Sers ta charcuterie', short: 'Charcuterie', dur: settings.charcutLead, cooking: false });
 
@@ -66,6 +68,12 @@ export function recompute(plan, now) {
   plan.target = target;
   for (const s of plan.steps) {
     if (s.doneAt == null) s.at = target - s.dur * S;
+  }
+  // « Retourne ta viande » : à mi-cuisson de la viande, à partir du moment où elle a été posée.
+  for (const s of plan.steps) {
+    if (!s.half || s.doneAt != null) continue;
+    const base = plan.steps.find((x) => x.key === s.half);
+    if (base) s.at = (base.doneAt != null ? base.doneAt : base.at) + (base.dur * S) / 2;
   }
   return plan;
 }

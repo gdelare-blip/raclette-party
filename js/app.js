@@ -181,6 +181,10 @@ function viewReglages() {
     <section class="card">
       <h2>Sur la plaque</h2>
       ${timeLine('Viande à chauffer', 'saucisse, viande des Grisons…', 'time', 'viandeSec', s.viandeSec)}
+      <div class="opt">
+        <div class="grow"><strong>Annonce « retourne ta viande »</strong><span class="small muted">à mi-cuisson, soit au bout de ${fmt(Math.round(s.viandeSec / 2))}</span></div>
+        <button class="toggle" role="switch" aria-checked="${s.retourner !== false}" data-act="toggle" data-k="retourner" aria-label="Annonce pour retourner la viande"></button>
+      </div>
     </section>
 
     <section class="card">
@@ -413,7 +417,7 @@ function viewModal() {
           </div>
         </div>
         <div class="card" style="padding:4px 16px;gap:0">
-          ${opt('viande', 'Viande à chauffer', `sur la plaque, ${fmt(state.settings.viandeSec)}`)}
+          ${opt('viande', 'Viande à chauffer', `sur la plaque, ${fmt(state.settings.viandeSec)}${state.settings.retourner !== false ? ', à retourner à mi-temps' : ''}`)}
           ${opt('patate', 'Patate', 'à éplucher juste avant')}
           ${opt('charcut', 'Charcuterie', 'servie dans l’assiette, sans cuisson')}
         </div>

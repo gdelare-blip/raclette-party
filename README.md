@@ -8,6 +8,7 @@ L'appli part du moment où tout doit être prêt et calcule chaque geste à rebo
 |--------|-------------------------------|---------------------------------|
 | 21:28  | Pose ton fromage              | 4 min de fonte                  |
 | 21:29  | Mets ta viande sur la plaque  | 3 min pour chauffer             |
+| 21:30:30 | Retourne ta viande          | à mi-cuisson (désactivable)     |
 | 21:31  | Épluche ta patate             | elle sort bien chaude           |
 | 21:31:30 | Sers ta charcuterie         | pas de cuisson, juste à temps   |
 | 21:32  | À table !                     | tout arrive ensemble            |
