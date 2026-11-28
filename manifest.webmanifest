@@ -1,0 +1,15 @@
+{
+  "name": "Raclette Party",
+  "short_name": "Raclette",
+  "description": "Fromage, viande, patate et charcuterie prêts en même temps dans l'assiette.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF6E5",
+  "theme_color": "#FFC93C",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
